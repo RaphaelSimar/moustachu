@@ -53,7 +53,7 @@ export function Footer() {
               </Link>
 
               <Link
-                href="#"
+                href="/discord"
                 aria-label="Discord"
                 className="transition-transform duration-200 hover:scale-110"
               >
@@ -84,7 +84,7 @@ export function Footer() {
               </Link>
 
               <Link
-                href="#"
+                href="devenir-benevole"
                 className="transition-colors hover:text-secondary-500"
               >
                 Devenir bénévole
@@ -98,14 +98,14 @@ export function Footer() {
 
             <nav className="mt-3 flex flex-col gap-1 text-md font-semibold">
               <Link
-                href="#"
+                href="/cgv"
                 className="transition-colors hover:text-secondary-500"
               >
                 CGV
               </Link>
 
               <Link
-                href="#"
+                href="/faq"
                 className="transition-colors hover:text-secondary-500"
               >
                 FAQ
@@ -119,7 +119,7 @@ export function Footer() {
               </Link>
 
               <Link
-                href="#"
+                href="/politique-de-confidentialite"
                 className="transition-colors hover:text-secondary-500"
               >
                 Politique de confidentialité
