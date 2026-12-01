@@ -15,6 +15,65 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: src/sanity/extract.json
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type Faq = {
+  _id: string;
+  _type: "faq";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  question: string;
+  answer: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: "bullet";
+    markDefs?: Array<{
+      href: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  icon?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  showOnLanding?: boolean;
+  order: number;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
 export type LegalNotice = {
   _id: string;
   _type: "legalNotice";
@@ -24,13 +83,6 @@ export type LegalNotice = {
   name: string;
   lastUpdatedAt?: string;
   body?: BlockContent;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
 export type BlockContent = Array<
@@ -132,28 +184,14 @@ export type Animal = {
   slug: Slug;
   toAdopt?: boolean;
   displayOnHomePage?: boolean;
+  status: "adoption" | "reserved" | "pending" | "fald";
+  statusDetails?: string;
 };
 
 export type Slug = {
   _type: "slug";
   current: string;
   source?: string;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
 };
 
 export type AuthorReference = {
@@ -340,15 +378,16 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | LegalNotice
   | SanityImageAssetReference
+  | Faq
+  | SanityImageCrop
+  | SanityImageHotspot
+  | LegalNotice
   | BlockContent
   | AssociationNumbers
   | SanityFileAssetReference
   | Animal
   | Slug
-  | SanityImageCrop
-  | SanityImageHotspot
   | AuthorReference
   | CategoryReference
   | Post
@@ -443,7 +482,7 @@ export type POST_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries.ts
 // Variable: ANIMALS_QUERY
-// Query: *[_type == "animal"]|order(name asc){  _id,  name,  species,  sex,  age,  sterilized,  coverImage,  slug}
+// Query: *[_type == "animal"]|order(name asc){  _id,  name,  species,  sex,  age,  sterilized,  status,  statusDetails,  coverImage,  slug}
 export type ANIMALS_QUERY_RESULT = Array<{
   _id: string;
   name: string;
@@ -451,6 +490,8 @@ export type ANIMALS_QUERY_RESULT = Array<{
   sex: "Femelle" | "M\xE2le" | null;
   age: string;
   sterilized: boolean | null;
+  status: "adoption" | "fald" | "pending" | "reserved";
+  statusDetails: string | null;
   coverImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -463,7 +504,7 @@ export type ANIMALS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: ANIMALS_TO_ADOPT_QUERY
-// Query: *[_type == "animal" && toAdopt == true]|order(name asc){  _id,  name,  species,  sex,  age,  sterilized,  coverImage,  slug}
+// Query: *[_type == "animal" && status == "adoption"]|order(name asc){  _id,  name,  species,  sex,  age,  sterilized,  status,  statusDetails,  coverImage,  slug}
 export type ANIMALS_TO_ADOPT_QUERY_RESULT = Array<{
   _id: string;
   name: string;
@@ -471,6 +512,8 @@ export type ANIMALS_TO_ADOPT_QUERY_RESULT = Array<{
   sex: "Femelle" | "M\xE2le" | null;
   age: string;
   sterilized: boolean | null;
+  status: "adoption";
+  statusDetails: string | null;
   coverImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -572,6 +615,60 @@ export type LEGAL_NOTICE_QUERY_RESULT =
     }
   | null;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: FAQ_LANDING_QUERY
+// Query: *[_type == "faq" && showOnLanding == true] | order(order asc) {    _id,    question,    answer,    "iconUrl": icon.asset->url  }
+export type FAQ_LANDING_QUERY_RESULT = Array<{
+  _id: string;
+  question: string;
+  answer: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: "bullet";
+    markDefs?: Array<{
+      href: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  iconUrl: string | null;
+}>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: FAQ_ALL_QUERY
+// Query: *[_type == "faq"] | order(order asc) {    _id,    question,    answer,    "iconUrl": icon.asset->url  }
+export type FAQ_ALL_QUERY_RESULT = Array<{
+  _id: string;
+  question: string;
+  answer: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: "bullet";
+    markDefs?: Array<{
+      href: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  iconUrl: string | null;
+}>;
+
 // Query TypeMap
 import "@sanity/client";
 declare module "@sanity/client" {
@@ -579,11 +676,13 @@ declare module "@sanity/client" {
     '*[_type == "post" && defined(slug.current)]|order(publishedAt desc)[0...12]{\n  _id,\n  title,\n  slug,\n  body,\n  mainImage,\n  publishedAt,\n  "categories": coalesce(\n    categories[]->{\n      _id,\n      slug,\n      title\n    },\n    []\n  ),\n  author->{\n    name,\n    image\n  }\n}': POSTS_QUERY_RESULT;
     '*[_type == "post" && defined(slug.current)]{ \n  "slug": slug.current\n}': POSTS_SLUGS_QUERY_RESULT;
     '*[_type == "post" && slug.current == $slug][0]{\n  _id,\n  title,\n  body,\n  mainImage,\n  publishedAt,\n  "categories": coalesce(\n    categories[]->{\n      _id,\n      slug,\n      title\n    },\n    []\n  ),\n  author->{\n    name,\n    image\n  }\n}': POST_QUERY_RESULT;
-    '*[_type == "animal"]|order(name asc){\n  _id,\n  name,\n  species,\n  sex,\n  age,\n  sterilized,\n  coverImage,\n  slug\n}': ANIMALS_QUERY_RESULT;
-    '*[_type == "animal" && toAdopt == true]|order(name asc){\n  _id,\n  name,\n  species,\n  sex,\n  age,\n  sterilized,\n  coverImage,\n  slug\n}': ANIMALS_TO_ADOPT_QUERY_RESULT;
+    '*[_type == "animal"]|order(name asc){\n  _id,\n  name,\n  species,\n  sex,\n  age,\n  sterilized,\n  status,\n  statusDetails,\n  coverImage,\n  slug\n}': ANIMALS_QUERY_RESULT;
+    '*[_type == "animal" && status == "adoption"]|order(name asc){\n  _id,\n  name,\n  species,\n  sex,\n  age,\n  sterilized,\n  status,\n  statusDetails,\n  coverImage,\n  slug\n}': ANIMALS_TO_ADOPT_QUERY_RESULT;
     '*[_type == "animal" && defined(slug.current)]{\n  "slug": slug.current\n}': ANIMALS_SLUGS_QUERY_RESULT;
     '*[_type == "animal" && slug.current == $slug][0]{\n  _id,\n  name,\n  species,\n  breed,\n  sex,\n  age,\n  coverImage,\n  gallery,\n  videos,\n  animalMessage,\n  story,\n  personality,\n  health,\n  heavyCareNeeded,\n  sociability,\n  vaccinated,\n  sterilized,\n  currentFood,\n  currentHabitat,\n  associationTime,\n  adoptionFees,\n  quantity\n}': ANIMAL_QUERY_RESULT;
     '*[_id == "associationNumbers"][0]{\n  animalsRescued,\n  fosterFamilies,\n  volunteers,\n  animalsWaitingForFoster,\n  adoptions\n}': ASSOCIATION_NUMBERS_QUERY_RESULT;
     '*[_id == "legalNotice"][0] {\n    lastUpdatedAt,\n    body\n  }': LEGAL_NOTICE_QUERY_RESULT;
+    '\n  *[_type == "faq" && showOnLanding == true] | order(order asc) {\n    _id,\n    question,\n    answer,\n    "iconUrl": icon.asset->url\n  }\n': FAQ_LANDING_QUERY_RESULT;
+    '\n  *[_type == "faq"] | order(order asc) {\n    _id,\n    question,\n    answer,\n    "iconUrl": icon.asset->url\n  }\n': FAQ_ALL_QUERY_RESULT;
   }
 }

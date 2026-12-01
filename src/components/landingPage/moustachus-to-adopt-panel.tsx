@@ -27,18 +27,16 @@ export async function MoustachusToAdoptPanel() {
           ))}
         </section>
         <section className="flex items-center justify-center lg:pt-10 text-lg text-slate-600">
-          <div className="group relative">
-            <IconPawFilled className="absolute -top-6 left-1/2 z-10 size-10 -translate-x-1/2 text-orange-500 transition-transform duration-300 ease-out group-hover:scale-125" />
+          <Link
+            href="/animaux"
+            className="group relative inline-flex w-fit items-center justify-center rounded-sm bg-primary-500 px-6 py-4 text-xl font-semibold text-white shadow-md transition-colors duration-300 hover:bg-primary-600"
+          >
+            <IconPawFilled className="pointer-events-none absolute -top-6 left-1/2 z-10 size-10 -translate-x-1/2 text-orange-500 transition-transform duration-300 ease-out group-hover:scale-125" />
 
-            <Link
-              href="/animaux"
-              className="inline-flex w-fit items-center justify-center rounded-sm bg-primary-500 px-6 py-4 text-xl font-semibold text-white shadow-md transition-colors duration-300 hover:bg-primary-600"
-            >
-              <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-y-1">
-                Voir tous les Moustachus
-              </span>
-            </Link>
-          </div>
+            <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-y-1">
+              Voir tous les Moustachus
+            </span>
+          </Link>
         </section>
       </div>
     </section>

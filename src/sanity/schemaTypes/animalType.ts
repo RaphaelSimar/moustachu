@@ -252,5 +252,32 @@ export const animalType = defineType({
             group: "adoption",
             initialValue: false,
         },
+        {
+            name: "status",
+            title: "État",
+            type: "string",
+            group: "adoption",
+            initialValue: "adoption",
+            options: {
+                layout: "radio",
+                list: [
+                    { title: "À l'adoption", value: "adoption" },
+                    { title: "Réservé", value: "reserved" },
+                    { title: "Mis(e) en règle", value: "pending" },
+                    { title: "Famille d'accueil longue durée (FALD)", value: "fald" },
+                ],
+            },
+            validation: (Rule) => Rule.required(),
+        },
+        {
+            name: "statusDetails",
+            title: "Détails de l'état (infobulle)",
+            description:
+                "Optionnel. Remplace le texte par défaut affiché au clic sur le « i ».",
+            type: "text",
+            rows: 3,
+            group: "adoption",
+            hidden: ({ document }) => document?.status === "adoption",
+        },
     ],
 });

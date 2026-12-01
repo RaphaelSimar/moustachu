@@ -1,23 +1,27 @@
-import { AnimalCard } from "@/components/animal-card";
+// app/animaux/page.tsx
+import { AnimalsExplorer } from "@/components/animals-explorer";
+import { SectionTitle } from "@/components/section-title";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ANIMALS_QUERY } from "@/sanity/lib/queries";
-import Link from "next/link";
+import { ANIMALS_QUERY_RESULT } from "@/sanity/types";
+import { IconPawFilled } from "@tabler/icons-react";
 
 export default async function Page() {
   const { data: animals } = await sanityFetch({ query: ANIMALS_QUERY });
 
   return (
-    <main className="container mx-auto grid gap-12 p-12">
-      <h1 className="text-4xl font-bold">Nos animaux</h1>
-
-      <section className="grid gap-10">
-        {animals.map((animal) => (
-          <AnimalCard key={animal._id} {...animal} />
-        ))}
-      </section>
-
-      <hr />
-      <Link href="/">&larr; Retour à l’accueil</Link>
+    <main className="w-full p-5 pt-12 md:p-28">
+      <div className="flex flex-col gap-8 md:gap-12">
+        <SectionTitle
+          color="text-primary-500"
+          icon={
+            <IconPawFilled className="shrink-0 text-primary-500" size={48} />
+          }
+        >
+          Nos Moustachus
+        </SectionTitle>
+        <AnimalsExplorer animals={animals as unknown as ANIMALS_QUERY_RESULT} />
+      </div>
     </main>
   );
 }

@@ -1,4 +1,4 @@
-import { BadgePercent, Scale } from 'lucide-react'
+import { BadgePercent, CircleHelp, Scale } from 'lucide-react'
 import type { StructureResolver } from 'sanity/structure'
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
@@ -10,6 +10,7 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem('post').title('Articles'),
       S.documentTypeListItem('category').title('Catégories'),
       S.documentTypeListItem('author').title('Auteurs'),
+      S.documentTypeListItem('faq').title('FAQ').icon(CircleHelp),
       S.divider(),
       S.listItem()
         .title("Mentions légales")

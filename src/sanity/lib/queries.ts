@@ -57,18 +57,22 @@ export const ANIMALS_QUERY =
   sex,
   age,
   sterilized,
+  status,
+  statusDetails,
   coverImage,
   slug
 }`)
 
 export const ANIMALS_TO_ADOPT_QUERY =
-  defineQuery(`*[_type == "animal" && toAdopt == true]|order(name asc){
+  defineQuery(`*[_type == "animal" && status == "adoption"]|order(name asc){
   _id,
   name,
   species,
   sex,
   age,
   sterilized,
+  status,
+  statusDetails,
   coverImage,
   slug
 }`)
@@ -119,3 +123,21 @@ export const LEGAL_NOTICE_QUERY =
     lastUpdatedAt,
     body
   }`)
+
+export const FAQ_LANDING_QUERY = defineQuery(`
+  *[_type == "faq" && showOnLanding == true] | order(order asc) {
+    _id,
+    question,
+    answer,
+    "iconUrl": icon.asset->url
+  }
+`);
+
+export const FAQ_ALL_QUERY = defineQuery(`
+  *[_type == "faq"] | order(order asc) {
+    _id,
+    question,
+    answer,
+    "iconUrl": icon.asset->url
+  }
+`);
