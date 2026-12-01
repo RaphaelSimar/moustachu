@@ -38,13 +38,13 @@ export async function AssociationOverviewPanel() {
           L'association
         </SectionTitle>
 
-        <p className="text-2xl text font-regular text-primary-700">
+        <p className="text-lg lg:text-2xl text font-regular text-primary-700">
           Une association lyonnaise de protection animale. Nous proposons
           <b> des conseils</b>, un <b>accompagnement bienveillant</b>, une{" "}
           <b>aide aux soins</b> et des <b>adoptions responsables</b>.
         </p>
 
-        <p className="text-2xl -mt-2 text font-regular text-primary-700">
+        <p className="text-lg lg:text-2xl -mt-2 text font-regular text-primary-700">
           Notre mission : <b>améliorer le bien-être animal</b> tout en guidant
           les humains qui les entourent. Une{" "}
           <b>structure éthique, engagée et ouverte à tous</b>.
