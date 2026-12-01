@@ -35,7 +35,8 @@ export function Footer() {
 
             <div className="mt-3 flex items-center gap-5">
               <Link
-                href="#"
+                href="https://www.facebook.com/AssociationMoustachu/"
+                target="_blank"
                 aria-label="Facebook"
                 className="transition-transform duration-200 hover:scale-110"
               >
@@ -43,7 +44,8 @@ export function Footer() {
               </Link>
 
               <Link
-                href="#"
+                href="https://www.instagram.com/association.moustachu/"
+                target="_blank"
                 aria-label="Instagram"
                 className="transition-transform duration-200 hover:scale-110"
               >
@@ -66,14 +68,16 @@ export function Footer() {
 
             <nav className="mt-3 flex flex-col gap-1 text-md font-semibold">
               <Link
-                href="#"
+                href="https://www.helloasso.com/associations/moustachu"
+                target="_blank"
                 className="transition-colors hover:text-secondary-500"
               >
                 HelloAsso
               </Link>
 
               <Link
-                href="#"
+                href="https://www.teaming.net/associationmoustachu"
+                target="_blank"
                 className="transition-colors hover:text-secondary-500"
               >
                 Teaming

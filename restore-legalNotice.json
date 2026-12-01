@@ -1,0 +1,91 @@
+{
+  "mutations": [
+    {
+      "createOrReplace": {
+        "_id": "legalNotice",
+        "_type": "legalNotice",
+        "name": "Mentions légales",
+        "publishedAt": "2026-09-19T14:43:00.000Z",
+        "body": [
+          {
+            "_key": "f4f0bf02d682",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "12856edd91e2",
+                "_type": "span",
+                "marks": [],
+                "text": "Association Moustachu\nAssociation loi 1901\nRNA : (pas obligé)\nSIREN/SIRET :\nSiège social administratif :\nN° de téléphone : "
+              },
+              {
+                "_key": "aeea3d679178",
+                "_type": "span",
+                "marks": ["280be8d5bc95"],
+                "text": "0123456789"
+              },
+              {
+                "_key": "3bbe0f359728",
+                "_type": "span",
+                "marks": [],
+                "text": "\nE-mail : "
+              },
+              {
+                "_key": "594d16a0c8e0",
+                "_type": "span",
+                "marks": ["ec1538b3d6c2"],
+                "text": "contact@associationmoustachu.com"
+              },
+              {
+                "_key": "fe3dba602921",
+                "_type": "span",
+                "marks": [],
+                "text": "\nDirectrice de la publication : Élodie Trémé, Présidente"
+              }
+            ],
+            "markDefs": [
+              {
+                "_key": "ec1538b3d6c2",
+                "_type": "link",
+                "href": "mailto:contact@associationmoustachu.com"
+              },
+              {
+                "_key": "280be8d5bc95",
+                "_type": "link",
+                "href": "tel:0123456789"
+              }
+            ],
+            "style": "normal"
+          },
+          {
+            "_key": "a8269ac5584c",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "c42ff9a07135",
+                "_type": "span",
+                "marks": [],
+                "text": "Hébergement"
+              }
+            ],
+            "markDefs": [],
+            "style": "h2"
+          },
+          {
+            "_key": "708962ef650a",
+            "_type": "block",
+            "children": [
+              {
+                "_key": "a012101dec42",
+                "_type": "span",
+                "marks": [],
+                "text": "Nom de l'hébergeur :\nAdresse :\nTéléphone :"
+              }
+            ],
+            "markDefs": [],
+            "style": "normal"
+          }
+        ]
+      }
+    }
+  ]
+}

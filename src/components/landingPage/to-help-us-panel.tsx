@@ -28,7 +28,8 @@ export function ToHelpUsPanel() {
         <div className="mt-10 grid grid-cols-1 justify-items-center gap-8 md:grid-cols-2 md:gap-24">
           {/* HelloAsso */}
           <a
-            href="#"
+            href="https://www.helloasso.com/associations/moustachu"
+            target="_blank"
             className="flex h-40 w-75 md:w-90 items-center justify-center rounded-[2.5rem] bg-white p-12 shadow-xl transition-transform duration-200 hover:scale-105"
           >
             <Image
@@ -40,7 +41,8 @@ export function ToHelpUsPanel() {
 
           {/* Teaming */}
           <a
-            href="#"
+            href="https://www.teaming.net/associationmoustachu"
+            target="_blank"
             className="flex h-40 w-75 md:w-90 items-center justify-center rounded-[2.5rem] bg-white p-12 shadow-xl transition-transform duration-200 hover:scale-105"
           >
             <Image
