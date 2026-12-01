@@ -5,20 +5,23 @@ import dessinsSolidaires from "@/assets/partners/dessins-solidaires.jpg";
 import onlyVet from "@/assets/partners/only-vet.png";
 import osteopathe from "@/assets/partners/osteopathe.jpg";
 import urgencesNacs from "@/assets/partners/urgences-nacs.jpg";
-import { Title } from "../title";
+import { SectionTitle } from "../section-title";
 
 export function PartnersPanel() {
   return (
-    <section className="w-full bg-primary-500 px-5 py-12 sm:px-10 lg:px-28 lg:py-20">
+    <section className="w-full bg-primary-500 p-5 pt-12 md:p-28">
       <div className="flex flex-col gap-8 sm:gap-12">
-        <div className="flex items-center gap-4 sm:gap-6">
-          <Link2Icon
-            className="h-10 w-10 shrink-0 text-white sm:h-12 sm:w-12"
-            strokeWidth={3}
-          />
-          <Title color="text-white">Nos partenaires</Title>
-        </div>
-
+        <SectionTitle
+          color="text-white"
+          icon={
+            <Link2Icon
+              className="h-9 w-9 shrink-0 text-white md:h-10 md:w-10"
+              strokeWidth={2.25}
+            />
+          }
+        >
+          Nos partenaires
+        </SectionTitle>
         <div className="grid grid-cols-1 gap-x-20 gap-y-12 lg:grid-cols-2 lg:gap-y-24">
           {/* OnlyVet */}
           <div className="relative flex min-h-36 items-center rounded-3xl bg-white py-5 pl-28 pr-4 shadow-2xl sm:min-h-40 sm:pl-40 sm:pr-10">

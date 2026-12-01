@@ -3,7 +3,7 @@ import { ANIMALS_TO_ADOPT_QUERY } from "@/sanity/lib/queries";
 import { IconHomeSearch, IconPawFilled } from "@tabler/icons-react";
 import Link from "next/link";
 import { AnimalCard } from "../animal-card";
-import { Title } from "../title";
+import { SectionTitle } from "../section-title";
 
 export async function MoustachusToAdoptPanel() {
   const { data: animals } = await sanityFetch({
@@ -13,10 +13,14 @@ export async function MoustachusToAdoptPanel() {
   return (
     <section className="relative z-40 flex p-5 md:p-28 pt-12 gap-12 bg-primary-50 w-full">
       <div className="flex flex-col gap-6 w-full">
-        <div className="flex items-center gap-6">
-          <IconHomeSearch className="text-primary-500" size={48} />
-          <Title color="text-primary-500">Nos Moustachus à l'adoption</Title>
-        </div>
+        <SectionTitle
+          color="text-primary-500"
+          icon={
+            <IconHomeSearch className="shrink-0 text-primary-500" size={48} />
+          }
+        >
+          Nos Moustachus à l'adoption
+        </SectionTitle>
         <section className="flex p-8 pt-8 flex-wrap lg:justify-between gap-15 justify-center lg-gap-0">
           {animals.map((animal) => (
             <AnimalCard key={animal._id} {...animal} />

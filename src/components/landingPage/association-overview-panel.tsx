@@ -14,21 +14,29 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { ASSOCIATION_NUMBERS_QUERY } from "@/sanity/lib/queries";
 import { HandHeart } from "lucide-react";
 import Image from "next/image";
-import { Title } from "../title";
+import { SectionTitle } from "../section-title";
 
 export async function AssociationOverviewPanel() {
-const { data: associationNumbers } = await sanityFetch({
-  query: ASSOCIATION_NUMBERS_QUERY,
-});
+  const { data: associationNumbers } = await sanityFetch({
+    query: ASSOCIATION_NUMBERS_QUERY,
+  });
 
   return (
     <section className="w-full bg-white px-10 py-20 pb-0 md:px-28">
       {/* L'association */}
       <div className="flex flex-col gap-6">
-        <Title color="text-primary-500 flex items-center gap-4">
-          <IconHeartHandshake size={48} stroke={2} />
+        <SectionTitle
+          color="text-primary-500"
+          icon={
+            <IconHeartHandshake
+              className="shrink-0 text-primary-500"
+              size={48}
+              stroke={2}
+            />
+          }
+        >
           L'association
-        </Title>
+        </SectionTitle>
 
         <p className="text-2xl text font-regular text-primary-700">
           Une association lyonnaise de protection animale. Nous proposons
@@ -47,7 +55,7 @@ const { data: associationNumbers } = await sanityFetch({
           <div className="relative col-span-3 h-60 overflow-visible rounded-3xl bg-cyan-100 p-6 md:col-span-2">
             <div className="flex flex-col">
               <span className="text-8xl font-bold leading-none text-primary-700">
-                {associationNumbers?.animalsRescued ?? '?'}
+                {associationNumbers?.animalsRescued ?? "?"}
               </span>
 
               <span className="w-55 mt-4 text-2xl font-semibold leading-tight text-primary-700">
@@ -68,7 +76,7 @@ const { data: associationNumbers } = await sanityFetch({
           <div className="relative col-span-3 h-60 overflow-visible rounded-3xl bg-red-100 p-6 md:col-span-2">
             <div className="flex flex-col">
               <span className="text-8xl font-bold leading-none text-primary-700">
-                {associationNumbers?.fosterFamilies ?? '?'}
+                {associationNumbers?.fosterFamilies ?? "?"}
               </span>
 
               <span className="w-55 mt-4 text-2xl font-semibold leading-tight text-primary-700">
@@ -89,7 +97,7 @@ const { data: associationNumbers } = await sanityFetch({
           <div className="relative col-span-3 h-60 overflow-visible rounded-3xl bg-green-100 p-6 md:col-span-2">
             <div className="flex flex-col">
               <span className="text-8xl font-bold leading-none text-primary-700">
-                {associationNumbers?.volunteers ?? '?'}
+                {associationNumbers?.volunteers ?? "?"}
               </span>
 
               <span className="w-55 mt-4 text-2xl font-semibold leading-tight text-primary-700">
@@ -109,7 +117,7 @@ const { data: associationNumbers } = await sanityFetch({
           <div className="relative col-span-3 h-60 overflow-visible rounded-3xl bg-orange-100 p-6">
             <div className="flex flex-col">
               <span className="text-8xl font-bold leading-none text-primary-700">
-                {associationNumbers?.animalsWaitingForFoster ?? '?'}
+                {associationNumbers?.animalsWaitingForFoster ?? "?"}
               </span>
 
               <span className="w-55 mt-4 text-2xl font-semibold leading-tight text-primary-700">
@@ -130,7 +138,7 @@ const { data: associationNumbers } = await sanityFetch({
           <div className="relative col-span-3 h-60 overflow-visible rounded-3xl bg-pink-100 p-6">
             <div className="flex flex-col">
               <span className="text-8xl font-bold leading-none text-primary-700">
-                {associationNumbers?.adoptions ?? '?'}
+                {associationNumbers?.adoptions ?? "?"}
               </span>
 
               <span className="mt-4 text-2xl font-semibold leading-tight text-primary-700">
@@ -151,10 +159,17 @@ const { data: associationNumbers } = await sanityFetch({
 
       {/* Nos valeurs */}
       <div className="mt-12 flex flex-col gap-6">
-        <Title color="text-primary-500 flex items-center gap-4">
-          <HandHeart className="size-13" strokeWidth={2} />
+        <SectionTitle
+          color="text-primary-500"
+          icon={
+            <HandHeart
+              className="size-12 shrink-0 text-primary-500"
+              strokeWidth={2}
+            />
+          }
+        >
           Nos valeurs
-        </Title>
+        </SectionTitle>
 
         <div className="relative flex gap-10 items-center justify-center pb-10 lg:pb-0">
           <Image
