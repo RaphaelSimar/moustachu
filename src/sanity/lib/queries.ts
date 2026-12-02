@@ -91,6 +91,8 @@ export const ANIMAL_QUERY =
   breed,
   sex,
   age,
+  status,
+  statusDetails,
   coverImage,
   gallery,
   videos,

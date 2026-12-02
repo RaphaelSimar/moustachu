@@ -1,4 +1,5 @@
 // app/not-found.tsx
+import { ScrollToTop } from "@/components/scroll-to-top";
 import { IconHomeSearch } from "@tabler/icons-react";
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
@@ -11,12 +12,13 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="flex w-full flex-col items-center gap-6 p-5 py-20 text-center md:p-28">
+      <ScrollToTop />
       <IconHomeSearch className="text-primary-500" size={64} />
 
       <p className="text-6xl font-bold text-primary-500 md:text-8xl">404</p>
 
       <h1 className="text-2xl font-bold text-primary-700 md:text-4xl">
-        Oups, ce Moustachu s'est échappé !
+        Oupsi, ce Moustachu s'est échappé !
       </h1>
 
       <p className="max-w-xl text-lg text-slate-600">

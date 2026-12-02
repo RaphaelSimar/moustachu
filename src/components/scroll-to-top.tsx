@@ -1,0 +1,12 @@
+// components/scroll-to-top.tsx
+"use client";
+
+import { useEffect } from "react";
+
+export function ScrollToTop() {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
+
+  return null;
+}

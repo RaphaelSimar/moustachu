@@ -533,7 +533,7 @@ export type ANIMALS_SLUGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: ANIMAL_QUERY
-// Query: *[_type == "animal" && slug.current == $slug][0]{  _id,  name,  species,  breed,  sex,  age,  coverImage,  gallery,  videos,  animalMessage,  story,  personality,  health,  heavyCareNeeded,  sociability,  vaccinated,  sterilized,  currentFood,  currentHabitat,  associationTime,  adoptionFees,  quantity}
+// Query: *[_type == "animal" && slug.current == $slug][0]{  _id,  name,  species,  breed,  sex,  age,  status,  statusDetails,  coverImage,  gallery,  videos,  animalMessage,  story,  personality,  health,  heavyCareNeeded,  sociability,  vaccinated,  sterilized,  currentFood,  currentHabitat,  associationTime,  adoptionFees,  quantity}
 export type ANIMAL_QUERY_RESULT = {
   _id: string;
   name: string;
@@ -541,6 +541,8 @@ export type ANIMAL_QUERY_RESULT = {
   breed: string | null;
   sex: "Femelle" | "M\xE2le" | null;
   age: string;
+  status: "adoption" | "fald" | "pending" | "reserved";
+  statusDetails: string | null;
   coverImage: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -679,7 +681,7 @@ declare module "@sanity/client" {
     '*[_type == "animal"]|order(name asc){\n  _id,\n  name,\n  species,\n  sex,\n  age,\n  sterilized,\n  status,\n  statusDetails,\n  coverImage,\n  slug\n}': ANIMALS_QUERY_RESULT;
     '*[_type == "animal" && status == "adoption"]|order(name asc){\n  _id,\n  name,\n  species,\n  sex,\n  age,\n  sterilized,\n  status,\n  statusDetails,\n  coverImage,\n  slug\n}': ANIMALS_TO_ADOPT_QUERY_RESULT;
     '*[_type == "animal" && defined(slug.current)]{\n  "slug": slug.current\n}': ANIMALS_SLUGS_QUERY_RESULT;
-    '*[_type == "animal" && slug.current == $slug][0]{\n  _id,\n  name,\n  species,\n  breed,\n  sex,\n  age,\n  coverImage,\n  gallery,\n  videos,\n  animalMessage,\n  story,\n  personality,\n  health,\n  heavyCareNeeded,\n  sociability,\n  vaccinated,\n  sterilized,\n  currentFood,\n  currentHabitat,\n  associationTime,\n  adoptionFees,\n  quantity\n}': ANIMAL_QUERY_RESULT;
+    '*[_type == "animal" && slug.current == $slug][0]{\n  _id,\n  name,\n  species,\n  breed,\n  sex,\n  age,\n  status,\n  statusDetails,\n  coverImage,\n  gallery,\n  videos,\n  animalMessage,\n  story,\n  personality,\n  health,\n  heavyCareNeeded,\n  sociability,\n  vaccinated,\n  sterilized,\n  currentFood,\n  currentHabitat,\n  associationTime,\n  adoptionFees,\n  quantity\n}': ANIMAL_QUERY_RESULT;
     '*[_id == "associationNumbers"][0]{\n  animalsRescued,\n  fosterFamilies,\n  volunteers,\n  animalsWaitingForFoster,\n  adoptions\n}': ASSOCIATION_NUMBERS_QUERY_RESULT;
     '*[_id == "legalNotice"][0] {\n    lastUpdatedAt,\n    body\n  }': LEGAL_NOTICE_QUERY_RESULT;
     '\n  *[_type == "faq" && showOnLanding == true] | order(order asc) {\n    _id,\n    question,\n    answer,\n    "iconUrl": icon.asset->url\n  }\n': FAQ_LANDING_QUERY_RESULT;

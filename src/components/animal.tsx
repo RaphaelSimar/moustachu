@@ -1,14 +1,21 @@
 "use client";
 
+import { Info } from "lucide-react";
+import { stegaClean } from "next-sanity";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
+import { ANIMAL_STATUSES, type AnimalStatus } from "@/lib/animal-status";
 import { urlFor } from "@/sanity/lib/image";
 import type { ANIMAL_QUERY_RESULT } from "@/sanity/types";
 
-type AnimalProps = Omit<NonNullable<ANIMAL_QUERY_RESULT>, "species" | "sex"> & {
+type AnimalProps = Omit<
+  NonNullable<ANIMAL_QUERY_RESULT>,
+  "species" | "sex" | "status"
+> & {
   species: string | null;
   sex: string | null;
+  status: string | null;
 };
 
 function Badge({
@@ -64,6 +71,8 @@ export function Animal(props: AnimalProps) {
     breed,
     sex,
     age,
+    status,
+    statusDetails,
     coverImage,
     gallery,
     animalMessage,
@@ -81,7 +90,16 @@ export function Animal(props: AnimalProps) {
     quantity,
   } = props;
 
-  const hasFees = adoptionFees !== null && adoptionFees !== undefined;
+  const statusKey = stegaClean(status) as AnimalStatus | null;
+  const statusConfig = statusKey ? ANIMAL_STATUSES[statusKey] : undefined;
+  const statusInfo = stegaClean(statusDetails)?.trim() || statusConfig?.info;
+
+  // Les frais n'ont de sens que pour un animal à l'adoption
+  const hasFees =
+    adoptionFees !== null &&
+    adoptionFees !== undefined &&
+    statusKey === "adoption";
+
   const hasLifeInfo = currentHabitat || currentFood || associationTime;
 
   return (
@@ -111,6 +129,24 @@ export function Animal(props: AnimalProps) {
               {name}
             </h1>
           </div>
+
+          {/* État */}
+          {statusConfig && (
+            <div className="flex flex-col gap-2">
+              <span
+                className={`inline-flex w-fit items-center rounded-full px-4 py-1.5 text-sm font-bold text-white md:text-base ${statusConfig.ribbon}`}
+              >
+                {statusConfig.label}
+              </span>
+
+              {statusInfo && (
+                <p className="flex items-start gap-2 text-base leading-snug text-slate-600 md:text-lg">
+                  <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary-500" />
+                  <span className="whitespace-pre-line">{statusInfo}</span>
+                </p>
+              )}
+            </div>
+          )}
 
           <div className="flex flex-wrap gap-2">
             {sex && (
